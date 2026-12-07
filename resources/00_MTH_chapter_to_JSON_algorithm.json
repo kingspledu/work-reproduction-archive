@@ -1,0 +1,137 @@
+{
+  "name": "Universal chapter-to-NotebookLM graphic-novel workflow algorithm",
+  "version": 19,
+  "scope": "Book-independent rules only. Book, series, character, style, pagination, filename, count, application, and folder settings come from the selected master JSON.",
+  "configuration_contract": {
+    "source": "master_json.book_configuration",
+    "required_groups": [
+      "identity",
+      "art_direction",
+      "pagination",
+      "file_conventions",
+      "character_continuity",
+      "expected_counts",
+      "application"
+    ],
+    "rule": "Never copy project-specific values between unrelated masters."
+  },
+  "new_book_master_bootstrap": {
+    "trigger": "Run whenever classification is new_book and no valid master for that book exists.",
+    "mandatory_order": [
+      "Inspect the new book's in-scope source files and available metadata.",
+      "Create a new book-specific master JSON before segmentation or script generation.",
+      "Populate every required book_configuration group for the new book.",
+      "Validate the new master configuration and resolve all paths relative to its folder.",
+      "Only then generate parts, scripts, character sheets, prompts, provenance, and version history into that master."
+    ],
+    "book_configuration_generation": {
+      "identity": "Derive book title, optional series and volume, a unique project code, master title, and workflow name from the new book; do not retain identifiers from another book.",
+      "art_direction": "Create a book-appropriate visual direction from its genre, tone, setting, audience, and source descriptions. If evidence is insufficient, use a neutral readable graphic-novel default and record that assumption.",
+      "pagination": "Create explicit cover count, body-page count, total-page count, aspect ratio, source-character limit, and panel range. Use user-supplied values first; otherwise choose general defaults and record them in the new master.",
+      "file_conventions": "Generate filenames, folder names, character-sheet names, copy-title format, encoding, manager filename, and optional renamer filename from the new project's safe unique code.",
+      "character_continuity": "Create a new ID prefix and an initially empty canonical character library, then populate it only from the new book. Add book-specific identity-disambiguation and selection rules discovered from its source.",
+      "expected_counts": "Calculate chapter, part, sheet, and artifact counts from the new book after segmentation; never copy fixed counts from another master.",
+      "application": "Create manager labels, copy actions, load behavior, completion tracking, and rename examples using the new book's fields and filenames."
+    },
+    "master_required_content": [
+      "schema_version",
+      "book_configuration",
+      "workflow instructions",
+      "global and fallback generation prompts",
+      "parts array",
+      "canonical character library",
+      "provenance",
+      "per-part immutable version history",
+      "manager compatibility metadata"
+    ],
+    "independence_rules": [
+      "Do not clone another book's master as content.",
+      "A prior master may be inspected only as a schema example; discard all of its titles, codes, names, character IDs, appearances, settings, counts, paths, filenames, prompts, and story data.",
+      "Every project-specific value removed from this universal algorithm must be created in the new book's master before it is used.",
+      "If a required value cannot be derived safely, place an explicit provisional value in the new master, record its rationale in assumptions, and continue only when it cannot distort source meaning or identity."
+    ]
+  },
+  "preflight": {
+    "classifications": [
+      "new_book",
+      "add_chapters_to_existing_book",
+      "sequel_volume"
+    ],
+    "ask_once": "Ask for the classification unless already unambiguous.",
+    "new_book": "Create a separate master and new character library; inherit no unrelated story or character data.",
+    "add_chapters_to_existing_book": "Preserve unchanged parts, replace matching changed chapters deterministically, append new chapters, and reuse canonical characters.",
+    "sequel_volume": "Create a separate volume master and use the prior master only as a continuity reference."
+  },
+  "source_processing": [
+    "Discover only explicitly in-scope chapter files and determine deterministic order.",
+    "Read the algorithm, selected master, and all selected sources before generation.",
+    "Preserve source wording and order; normalize encoding and punctuation only for parsing.",
+    "Split at paragraph or sentence boundaries.",
+    "Verify concatenated source_text reproduces the complete chapter body without omission, duplication, or reordering.",
+    "Do not overwrite or delete unrelated files."
+  ],
+  "segmentation": [
+    "Read page count, part size, aspect ratio, and character limit from book_configuration.",
+    "Use deterministic optimization to balance nonempty pages under the configured limit.",
+    "Create as many parts as required; never assume a book-specific total.",
+    "Stop and report conflicts when configured constraints cannot be met without changing source text."
+  ],
+  "script_generation": [
+    "Use the template and panel range supplied by book_configuration.",
+    "Move quoted speech to Dialogue and keep narration or action in Caption.",
+    "Infer speakers from attribution, named subjects, direct address, and adjacent context; remove speech and thought attributions from Caption.",
+    "Represent explicit absence with negative space and do not display the absent character.",
+    "Carry focal-character and setting context across adjacent panels.",
+    "Build an explicit scene timeline from the authoritative source before page generation; record departures, transit, arrivals, room changes, outdoor moves, and returns. The latest confirmed setting persists until the source explicitly changes it.",
+    "Infer every panel Setting from that scene timeline and local narrative evidence, never from character roles, school-series genre, art-style labels, templates, or a most-common-location default.",
+    "When source evidence indicates a bus, museum gallery, exhibit, guard, museum room, museum garden, performance area, hallway, lunchroom, office, lounge, or outdoors, use that exact environment and never substitute a classroom or art room.",
+    "If Caption, Dialogue, or action conflicts with a generated Setting, narrative evidence is authoritative; regenerate the Setting before output.",
+    "Keep art style and physical location independent; middle-grade or school-comedy style language must never select a school background.",
+    "Choose shots from narrative function, scale, movement, reaction, and establishing context.",
+    "Describe subjects, setting, action, composition, lighting, and mood concisely; reserve text space.",
+    "Leave SFX blank unless explicit in the source.",
+    "Never invent facts, visible lettering, characters, creatures, props, or dialogue.",
+    "Copy the selected master JSON art_direction.directions verbatim into the cover Visual Description and every body-page Style Note; never paraphrase it into a generic house style.",
+    "Derive every panel Lighting/Mood from the selected master art direction and repeat its palette, line, facial-expression, and background-simplicity requirements where applicable.",
+    "Before output, remove every legacy or conflicting style phrase from live fields, combined_source, prompts, and the current version snapshot; later or more frequently repeated generic style text must not override the master art direction.",
+    "Treat the selected master art direction as an authoritative invariant across character sheets, story scripts, combined sources, custom prompts, fallback prompts, cover, and all body pages."
+  ],
+  "character_continuity": [
+    "Select only characters present or visually required in the matching part.",
+    "Resolve same-name ambiguity from local and adjacent-chapter context, not from name alone.",
+    "Maintain one canonical definition and stable project-defined Character ID for each recurring character.",
+    "Copy locked traits verbatim wherever the ID is used and create IDs only for genuinely new characters.",
+    "A character-sheet entry is a reference, not permission to show the character on every page."
+  ],
+  "output": [
+    "Write only the artifact set, paths, names, encoding, and copy fields defined by book_configuration.",
+    "Do not create intermediate files unless configured or explicitly requested.",
+    "Store manifests and structured data as JSON."
+  ],
+  "provenance_and_version_control": [
+    "Record algorithm and source file name, relative path, generation-time absolute path, SHA-256 of actual bytes, and timestamp.",
+    "Resolve relative paths first; use historical absolute paths only as fallback.",
+    "Stop before mutation for missing or hash-mismatched required inputs unless replacement is authorized.",
+    "Keep immutable sequential history with parent linkage, operation, timestamp, references, summary, validation, and complete snapshots.",
+    "Generate and validate candidates before atomically updating live fields.",
+    "Restore by appending a new version copied from history; never delete history or point current_version_id backward."
+  ],
+  "validation": [
+    "JSON and manager schema compatibility",
+    "Configured page, panel, character-limit, count, and naming constraints",
+    "Exact source coverage and order",
+    "Dialogue and Caption separation",
+    "Part character selection and stable IDs",
+    "Version-history integrity and calculated 64-hex SHA-256 values",
+    "Slide-by-slide scene-location audit: each Setting must match the source-derived scene timeline and local Caption/Dialogue; reject generic classroom or art-room substitutions.",
+    "Art-style conflict audit: canonical master art direction must appear in the cover and all body-page Style Notes, panel lighting must agree, and zero legacy/conflicting style phrases may remain."
+  ],
+  "final_report": [
+    "Classification",
+    "Chapter and part mapping",
+    "Segmentation and source-integrity results",
+    "Characters and continuity result",
+    "Output paths and schema validity",
+    "Assumptions or unresolved ambiguity"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "00_MTH_chapter_to_JSON_algorithm.json": "8f26e230519c51ce179b6519e257e5bf0c109f5d2add033ea0163c265cd5881a",
+  "audit.json": "0b972dcee488b22c2144d41c87189ab210a1315ec9fe77760e2a086ee500f1a6",
+  "build_public_archive.py": "b0b58fe904d2e5e8ec7eae73b8e5d3935348409ef8a96021d31e2382ec38b573",
+  "recompose.py": "6a0b6bcefc1e2e6b6c48247ee553b10569cc50d7c9e624beb8eaf46d66b07d4d",
+  "validate_master.py": "b9ca856bb466053b61a7fdfb3ab00b3d6e1071bb60c8822d88c75642a5c712dc"
+}

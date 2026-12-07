@@ -1,0 +1,48 @@
+{
+  "published_date": "2026-12-07",
+  "scope": "This conversation only; not all historical Codex sessions.",
+  "target": "MWS13_C04_P02",
+  "selected_version": "v001",
+  "operation": "create",
+  "requested_slides": 15,
+  "requested_body_pages": 14,
+  "historical_source_range": [
+    2236,
+    4467
+  ],
+  "historical_page_counts": [
+    172,
+    239,
+    81,
+    188,
+    128,
+    287,
+    216,
+    125,
+    257,
+    75,
+    109,
+    43,
+    154,
+    132
+  ],
+  "historical_backup": "00_MWS13_NotebookLM_Master.json.bak_20261110_152840",
+  "algorithm_sha256": "8f26e230519c51ce179b6519e257e5bf0c109f5d2add033ea0163c265cd5881a",
+  "recorded_source_sha256": "f8631ba9da7b4e1f5d6c9235d91985a9e04513a745fb290902734aa90a3050f2",
+  "current_missing_inputs": [
+    "00_MWS13_NotebookLM_Master.json",
+    "mrs_patty_is_batty.json",
+    "historical master backup"
+  ],
+  "clean_room_status": "FAILED in recorded execution: previous target story_script and page_source_text were read.",
+  "validation_status": "Historical PASS claims withdrawn. Current final master unavailable; source equality and speaker correctness not verified.",
+  "public_exclusions": [
+    "credentials",
+    "account email addresses",
+    "tokens",
+    "browser cookies",
+    "commercial novel text",
+    "book scans",
+    "unrelated master files"
+  ]
+}
